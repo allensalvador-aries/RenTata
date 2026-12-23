@@ -1041,7 +1041,20 @@ async function initAdmin() {
         ? row.contact_methods
         : [],
       photos: (Array.isArray(row.photos) ? row.photos : [])
-        .map((photo) => (typeof photo === "string" ? photo : photo?.url))
+        .map((photo) => {
+          if (typeof photo === "string") {
+            return { url: photo, path: null };
+          }
+
+          if (!photo || typeof photo.url !== "string") {
+            return null;
+          }
+
+          return {
+            url: photo.url,
+            path: typeof photo.path === "string" ? photo.path : null,
+          };
+        })
         .filter(Boolean),
       endorsement: row.endorsement || "",
       reviews: [],
@@ -1149,6 +1162,38 @@ async function initAdmin() {
 
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
+
+    function renderAdminPhotos(photos) {
+  const container = document.getElementById("adminPhotoList");
+  if (!container) return;
+
+  container.innerHTML = "";
+
+  if (!Array.isArray(photos) || photos.length === 0) {
+    container.textContent = "No photos uploaded.";
+    return;
+  }
+
+  photos.forEach((photo, index) => {
+    const item = document.createElement("div");
+    item.className = "admin-photo-item";
+
+    const image = document.createElement("img");
+    image.src = photo.url;
+    image.alt = `Listing photo ${index + 1}`;
+    image.loading = "lazy";
+
+    const removeButton = document.createElement("button");
+    removeButton.type = "button";
+    removeButton.textContent = "Remove";
+    removeButton.addEventListener("click", () => {
+      removeAdminPhoto(index);
+    });
+
+    item.append(image, removeButton);
+    container.appendChild(item);
+  });
+}
 
   function loadForm(id) {
     const l = listings.find((x) => x.id === id);
