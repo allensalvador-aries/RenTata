@@ -1222,7 +1222,7 @@ async function initAdmin() {
     document.getElementById("editContact").value = l.contact;
     document.getElementById("editPhone").value = l.phone;
     document.getElementById("editMessenger").value = l.messenger;
-    document.getElementById("editPhotos").value = l.photos.join("\n");
+    renderAdminPhotos(l.photos);
     document.getElementById("editEndorsement").value = l.endorsement;
 
     setChecks("amenities", l.amenities);
