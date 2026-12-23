@@ -7,6 +7,7 @@ if (logoutButton && window.supabaseClient) {
     async function updateLogoutButton() {
     const ownerNavLink = document.getElementById("ownerNavLink");
     const adminNavLink = document.getElementById("adminNavLink");
+    const loginNavLink = document.getElementById("loginNavLink");
 
     try {
         const { data, error } =
@@ -15,6 +16,11 @@ if (logoutButton && window.supabaseClient) {
         if (error) throw error;
 
         const session = data.session;
+
+        // Show Log In only when no session exists.
+        if (loginNavLink) {
+            loginNavLink.hidden = !!session;
+        }
 
         // Show Logout only when signed in.
         logoutButton.style.display = session
@@ -56,6 +62,7 @@ if (logoutButton && window.supabaseClient) {
 
         if (ownerNavLink) ownerNavLink.hidden = true;
         if (adminNavLink) adminNavLink.hidden = true;
+        if (loginNavLink) loginNavLink.hidden = false;
     }
 }
 
