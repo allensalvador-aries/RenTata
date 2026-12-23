@@ -504,8 +504,8 @@ async function loadPrivateGPS(listingId) {
 
 
 function validateGPS() {
-  const latitude = getValue("gpsLatitude");
-  const longitude = getValue("gpsLongitude");
+  const latitude = getValue("gpsLatitude").trim();
+  const longitude = getValue("gpsLongitude").trim();
 
   if ((latitude === "") !== (longitude === "")) {
     throw new Error("Enter both GPS coordinates, or leave both blank.");
