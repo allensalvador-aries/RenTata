@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RenTata — Admin</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav">
+        <a class="brand" href="index.html"
+          ><span class="brand-mark">R</span><span>RenTata</span></a
+        >
+        <nav>
+          <a href="index.html">Find a place</a
+          ><a class="active" href="admin.html">Admin</a>
+        </nav>
+        <a class="nav-cta" href="index.html">View site</a>
+
+        <p></p>
+        <button id="logoutButton" class="button ghost" type="button">
+          Log Out
+        </button>
+      </div>
+    </header>
+
+    <main class="container admin-page">
+      <section class="page-title compact">
+        <p class="eyebrow">ADMIN VIEW</p>
+        <h1>Listing management</h1>
+        <p>
+          Manage rental listings stored in Supabase. Changes are reflected on
+          the public site according to each listing's publication status.
+        </p>
+      </section>
+
+      <section class="admin-table-card owner-applications-card">
+        <div class="card-head">
+          <div>
+            <h2>Owner Applications</h2>
+            <p class="muted">Review and manage owner registrations.</p>
+          </div>
+
+          <button
+            class="button ghost"
+            id="refreshApplicationsBtn"
+            type="button"
+          >
+            Refresh
+          </button>
+        </div>
+
+        <p
+          id="applicationsMessage"
+          class="muted"
+          role="status"
+          aria-live="polite"
+        >
+          Loading applications...
+        </p>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Applicant</th>
+                <th>Email</th>
+                <th>Date Registered</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+
+            <tbody id="applicationsRows"></tbody>
+          </table>
+        </div>
+
+        <section class="admin-table-card admin-analytics-card">
+          <div class="card-head">
+            <div>
+              <h2>Website Analytics</h2>
+              <p class="muted">
+                Monitor listing views and contact activity across RenTata.
+              </p>
+            </div>
+
+            <button class="button ghost" id="refreshAnalyticsBtn" type="button">
+              Refresh
+            </button>
+          </div>
+
+          <div class="form-grid analytics-controls">
+            <div>
+              <label for="analyticsMode">Report type</label>
+              <select id="analyticsMode">
+                <option value="rolling" selected>Rolling period</option>
+                <option value="monthly">Calendar month</option>
+              </select>
+            </div>
+
+            <div id="analyticsPeriodField">
+              <label for="analyticsPeriod">Reporting period</label>
+              <select id="analyticsPeriod">
+                <option value="7">Last 7 days</option>
+                <option value="30" selected>Last 30 days</option>
+                <option value="90">Last 90 days</option>
+                <option value="365">Last 365 days</option>
+              </select>
+            </div>
+
+            <div id="analyticsMonthField" hidden>
+              <label for="analyticsMonth">Calendar month (Philippines)</label>
+              <input id="analyticsMonth" type="month" required />
+            </div>
+          </div>
+
+          <div class="owner-export-panel">
+            <h3>Monthly Owner Reports</h3>
+            <p class="muted">
+              Export listing activity for the selected calendar month.
+            </p>
+
+            <div class="form-grid analytics-controls">
+              <div>
+                <label for="ownerExportSelect">Select owner</label>
+                <select id="ownerExportSelect">
+                  <option value="">Loading owners...</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="owner-export-actions">
+              <button class="button" type="button" id="downloadAllOwnersBtn">
+                Download all owners (CSV)
+              </button>
+
+              <button
+                class="button ghost"
+                type="button"
+                id="downloadSelectedOwnerBtn"
+                disabled
+              >
+                Download selected owner (CSV)
+              </button>
+            </div>
+
+            <p
+              id="ownerExportMessage"
+              class="muted"
+              role="status"
+              aria-live="polite"
+            ></p>
+          </div>
+
+          <p
+            id="analyticsMessage"
+            class="muted"
+            role="status"
+            aria-live="polite"
+          >
+            Analytics have not loaded yet.
+          </p>
+
+          <div class="analytics-summary">
+            <article class="analytics-stat">
+              <p>Total listing views</p>
+              <strong id="analyticsViews">—</strong>
+            </article>
+
+            <article class="analytics-stat">
+              <p>Call clicks</p>
+              <strong id="analyticsCalls">—</strong>
+            </article>
+
+            <article class="analytics-stat">
+              <p>Messenger clicks</p>
+              <strong id="analyticsMessages">—</strong>
+            </article>
+
+            <article class="analytics-stat">
+              <p>Total contact clicks</p>
+              <strong id="analyticsContacts">—</strong>
+            </article>
+          </div>
+
+          <h3>Listing performance</h3>
+
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Listing</th>
+                  <th>Views</th>
+                  <th>Call clicks</th>
+                  <th>Messenger clicks</th>
+                </tr>
+              </thead>
+              <tbody id="analyticsListingRows"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <section class="admin-layout">
+        <div class="admin-table-card">
+          <div class="card-head">
+            <div>
+              <h2>Listings</h2>
+              <p class="muted">
+                Add, edit, or delete places. Tier sorting is handled on the
+                public site.
+              </p>
+            </div>
+            <button class="button primary" id="newListingBtn">
+              + New listing
+            </button>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Listing</th>
+                  <th>Tier</th>
+                  <th>Status</th>
+                  <th>Last confirmed</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminRows"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <form class="edit-card" id="editForm">
+          <div class="card-head" style="margin: -20px -20px 0">
+            <div>
+              <h2 id="formTitle">Add new listing</h2>
+              <p class="muted">
+                Based on your Boarding House / Apartment Listing Sheet.
+              </p>
+            </div>
+          </div>
+          <input type="hidden" id="editId" />
+          <div class="admin-note">
+            Required: listing/property name, barangay, and monthly price. The
+            other fields follow the information collected on your sheet.
+          </div>
+
+          <div class="form-grid">
+            <div>
+              <label
+                >Property Name / Owner Name<input
+                  id="editTitle"
+                  required
+                  placeholder="e.g. Sunrise Boarding House"
+              /></label>
+            </div>
+            <div>
+              <label
+                >Owner / contact name<input
+                  id="editOwner"
+                  placeholder="Owner or property name"
+              /></label>
+            </div>
+            <div class="full-field">
+              <label
+                >Address<input
+                  id="editAddress"
+                  placeholder="Street / area / full address"
+              /></label>
+            </div>
+            <div>
+              <label
+                >Landmark / near what<input
+                  id="editLandmark"
+                  placeholder="Near school, hospital, market, etc."
+              /></label>
+            </div>
+            <div>
+              <label
+                >Barangay<input
+                  id="editBarangay"
+                  required
+                  placeholder="e.g. Dahican"
+              /></label>
+            </div>
+            <div class="full-field">
+              <label
+                >GPS Pin / Google Maps link<input
+                  id="editGps"
+                  placeholder="Paste Google Maps pin/link"
+              /></label>
+            </div>
+
+            <div class="form-section-title">Room & pricing</div>
+            <div>
+              <label
+                >Room Type<select id="editRoom">
+                  <option value="solo">Solo</option>
+                  <option value="roommate">Shared / With roommate/s</option>
+                  <option value="whole">Studio / Whole apartment</option>
+                </select></label
+              >
+            </div>
+            <div>
+              <label
+                >Building Type<select id="editBuilding">
+                  <option value="apartment">Apartment</option>
+                  <option value="house">House</option>
+                  <option value="boarding-house">Boarding house</option>
+                </select></label
+              >
+            </div>
+            <div>
+              <label
+                >Price / month<input
+                  id="editPrice"
+                  type="number"
+                  min="0"
+                  required
+                  placeholder="0"
+              /></label>
+            </div>
+            <div>
+              <label
+                >Deposit required<input
+                  id="editDeposit"
+                  type="number"
+                  min="0"
+                  placeholder="0"
+              /></label>
+            </div>
+            <div>
+              <label
+                >Advance required<input
+                  id="editAdvance"
+                  type="number"
+                  min="0"
+                  placeholder="0"
+              /></label>
+            </div>
+
+            <div class="form-section-title">Amenities</div>
+            <div class="full-field check-grid">
+              <label class="check"
+                ><input type="checkbox" name="amenities" value="Own CR" /> Own
+                CR</label
+              ><label class="check"
+                ><input type="checkbox" name="amenities" value="Shared CR" />
+                Shared CR</label
+              >
+              <label class="check"
+                ><input type="checkbox" name="amenities" value="Aircon" />
+                Aircon</label
+              ><label class="check"
+                ><input
+                  type="checkbox"
+                  name="amenities"
+                  value="Electric fan only"
+                />
+                Electric fan only</label
+              >
+              <label class="check"
+                ><input
+                  type="checkbox"
+                  name="amenities"
+                  value="Wifi included"
+                />
+                Wifi included</label
+              ><label class="check"
+                ><input
+                  type="checkbox"
+                  name="amenities"
+                  value="Water included"
+                />
+                Water included</label
+              >
+              <label class="check"
+                ><input
+                  type="checkbox"
+                  name="amenities"
+                  value="Electricity included/separate meter"
+                />
+                Electricity included/separate meter</label
+              ><label class="check"
+                ><input
+                  type="checkbox"
+                  name="amenities"
+                  value="Cooking allowed"
+                />
+                Cooking allowed</label
+              >
+              <label class="check"
+                ><input
+                  type="checkbox"
+                  name="amenities"
+                  value="Parking (motor/car)"
+                />
+                Parking (motor/car)</label
+              ><label class="check"
+                ><input
+                  type="checkbox"
+                  name="amenities"
+                  value="CCTV/security"
+                />
+                CCTV/security</label
+              >
+            </div>
+
+            <div class="form-section-title">Occupancy rules</div>
+            <div class="full-field check-grid">
+              <label class="check"
+                ><input
+                  type="checkbox"
+                  name="occupancy"
+                  value="Students only"
+                />
+                Students only</label
+              ><label class="check"
+                ><input
+                  type="checkbox"
+                  name="occupancy"
+                  value="Working professionals"
+                />
+                Working professionals</label
+              ><label class="check"
+                ><input type="checkbox" name="occupancy" value="Mixed" />
+                Mixed</label
+              >
+            </div>
+            <div>
+              <label
+                >Curfew<input id="editCurfew" placeholder="e.g. 10:00 PM"
+              /></label>
+            </div>
+
+            <div class="form-section-title">Contact</div>
+            <div>
+              <label
+                >Contact Person<input
+                  id="editContact"
+                  placeholder="Contact person"
+              /></label>
+            </div>
+            <div>
+              <label
+                >Contact Number / Messenger<input
+                  id="editPhone"
+                  placeholder="09xx..."
+              /></label>
+            </div>
+            <div class="full-field">
+              <label
+                >Messenger URL<input
+                  id="editMessenger"
+                  placeholder="https://m.me/..."
+              /></label>
+            </div>
+            <div class="full-field check-grid">
+              <label class="check"
+                ><input type="checkbox" name="contactMethods" value="Call" />
+                Call</label
+              ><label class="check"
+                ><input type="checkbox" name="contactMethods" value="Text" />
+                Text</label
+              ><label class="check"
+                ><input
+                  type="checkbox"
+                  name="contactMethods"
+                  value="Messenger"
+                />
+                Messenger</label
+              ><label class="check"
+                ><input
+                  type="checkbox"
+                  name="contactMethods"
+                  value="Walk-in only"
+                />
+                Walk-in only</label
+              >
+            </div>
+
+            <div class="form-section-title">Photos & availability</div>
+            <div class="full-field">
+              <label
+                >Photo URLs <span>One image URL per line for the prototype</span
+                ><textarea
+                  id="editPhotos"
+                  placeholder="https://example.com/room.jpg"
+                ></textarea>
+              </label>
+            </div>
+            <div>
+              <label
+                >Status<select id="editStatus">
+                  <option>Available</option>
+                  <option>Limited vacancy</option>
+                  <option>Occupied</option>
+                  <option>Needs confirmation</option>
+                </select></label
+              >
+            </div>
+            <div>
+              <label
+                >Last confirmed<input id="editConfirmed" type="date" /></label>
+            </div>
+
+            <div class="form-section-title">Website management</div>
+            <div>
+              <label
+                >Listing Tier<select id="editTier">
+                  <option>Creator's Choice</option>
+                  <option>Featured</option>
+                  <option>Free</option>
+                </select></label
+              >
+            </div>
+            <div class="full-field">
+              <label
+                >“Why I picked this place”
+                <span>Shown only for Creator's Choice</span
+                ><textarea
+                  id="editEndorsement"
+                  placeholder="Your endorsement/reason for selecting this place"
+                ></textarea>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="button primary" id="saveButton">
+              Add listing</button
+            ><button type="button" class="button ghost" id="resetForm">
+              Clear form</button
+            ><button
+              type="button"
+              class="button danger hidden"
+              id="deleteListingBtn"
+            >
+              Move to Trash
+            </button>
+          </div>
+        </form>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="container footer-inner">
+        <span>© 2026 Rentata</span><span>Admin prototype</span>
+      </div>
+    </footer>
+    <!-- Supabase library -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- Your Supabase client -->
+    <script src="supabase-client.js"></script>
+    <!-- Admin session and role protection -->
+    <script src="admin-auth.js"></script>
+    <!-- Existing website functionality -->
+    <script src="app.js"></script>
+    <script src="admin-applications.js"></script>
+    <script src="admin-analytics.js"></script>
+  </body>
+</html>

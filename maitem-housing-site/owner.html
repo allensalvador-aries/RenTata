@@ -1,0 +1,341 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Owner Dashboard | RenTata</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        .owner-dashboard {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .owner-panel {
+            background: #fff;
+            border: 1px solid #e2e8ec;
+            border-radius: 14px;
+            padding: 24px;
+            margin: 24px 0;
+        }
+
+        .owner-form {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+
+        .owner-form label {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            font-weight: 600;
+        }
+
+        .owner-form input,
+        .owner-form select,
+        .owner-form textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 11px;
+            border: 1px solid #cbd5dc;
+            border-radius: 7px;
+            font: inherit;
+        }
+
+        .owner-form textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .owner-full {
+            grid-column: 1 / -1;
+        }
+
+        .owner-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .owner-listing {
+            padding: 16px 0;
+            border-bottom: 1px solid #e2e8ec;
+        }
+
+        .owner-listing:last-child {
+            border-bottom: 0;
+        }
+
+        .owner-listing h3 {
+            margin-bottom: 6px;
+        }
+
+        .owner-message {
+            margin-top: 14px;
+        }
+
+        .owner-message.error {
+            color: #b42318;
+        }
+
+        .owner-message.success {
+            color: #18794e;
+        }
+
+        .owner-note {
+            color: #52636d;
+            font-size: 0.92rem;
+        }
+
+        @media (max-width: 650px) {
+            .owner-form {
+                grid-template-columns: 1fr;
+            }
+
+            .owner-full {
+                grid-column: auto;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+    <header class="site-header">
+        <div class="container nav">
+            <a class="brand" href="index.html">
+                <span class="brand-mark">R</span>
+                <span>RenTata</span>
+            </a>
+
+            <nav>
+                <a href="index.html">Public directory</a>
+                <a href="owner.html" class="active">My listings</a>
+                <a href="owner-analytics.html">Analytics</a>
+            </nav>
+
+            <button class="button" id="ownerLogoutButton" type="button">
+                Log Out
+            </button>
+        </div>
+    </header>
+
+    <main class="owner-dashboard">
+        <section>
+            <p class="eyebrow">OWNER WORKSPACE</p>
+            <h1>Manage your rental listings</h1>
+            <p class="owner-note">
+                Create a listing, save it as a draft, or publish it when ready.
+            </p>
+            <p id="ownerWelcome"></p>
+            <p id="pageMessage" class="owner-message" role="status"
+               aria-live="polite"></p>
+        </section>
+
+        <section class="owner-panel">
+            <h2 id="formHeading">Create a listing</h2>
+
+            <form id="listingForm">
+                <div class="owner-form">
+                    <label>
+                        Listing title *
+                        <input id="title" maxlength="150" required
+                               placeholder="e.g. Matiao Studio Room">
+                    </label>
+
+                    <label>
+                        Contact name *
+                        <input id="contactName" maxlength="100" required>
+                    </label>
+
+                    <label>
+                        Monthly rent (₱) *
+                        <input id="price" type="number" min="0" step="0.01">
+                    </label>
+
+                    <label>
+                        Security deposit (₱)
+                        <input id="deposit" type="number" min="0" step="0.01">
+                    </label>
+
+                    <label>
+                        Advance payment (₱)
+                        <input id="advance" type="number" min="0" step="0.01">
+                    </label>
+
+                    <label>
+                        Room setup
+                        <select id="roomType">
+                            <option value="">Choose setup</option>
+                            <option value="solo">Solo</option>
+                            <option value="roommate">With roommate/s</option>
+                            <option value="whole">Whole unit</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Building type
+                        <select id="buildingType">
+                            <option value="">Choose building</option>
+                            <option value="apartment">Apartment</option>
+                            <option value="house">House</option>
+                            <option value="boarding-house">Boarding house</option>
+                        </select>
+                    </label>
+
+                    <label>
+                    General address
+                    <input
+                        id="address"
+                        name="address"
+                        type="text"
+                        maxlength="250"
+                        placeholder="Street, building, or general location"
+                    >
+                    </label>
+
+                    <label>
+                        Barangay
+                        <input id="barangay" maxlength="100"
+                               placeholder="e.g. Dahican">
+                    </label>
+
+
+                    <label class="owner-full">
+                        Upload property photos
+                    <input
+                        id="photoFiles"
+                        type="file"
+                        accept="image/jpeg,image/png,image/webp"
+                        multiple
+                    >
+                    <small class="owner-note">
+                        Select multiple JPG, PNG, or WebP images.
+                        Maximum 5 MB per image. The first photo will be the main image.
+                    </small>
+                    <div id="existingPhotoList" class="owner-photo-list"></div>
+                    </label>
+
+
+                    <label class="owner-full">
+                        Nearby landmark
+                        <input id="landmark" maxlength="200">
+                    </label>
+
+                    <label>
+                        Phone number
+                        <input id="phone" type="tel" maxlength="30">
+                    </label>
+
+                    <label>
+                        Messenger profile or contact URL
+                        <input id="messengerUrl" type="url" maxlength="500"
+                               placeholder="https://m.me/...">
+                    </label>
+
+                    <label>
+                        Availability
+                        <select id="availabilityStatus">
+                            <option value="Available">Available</option>
+                            <option value="Occupied">Occupied</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Curfew
+                        <input id="curfew" maxlength="100"
+                               placeholder="e.g. No curfew">
+                    </label>
+
+                    <label class="owner-full">
+                        Amenities (comma-separated)
+                        <input id="amenities"
+                               placeholder="Wi-Fi, kitchen, laundry">
+                    </label>
+
+                    <label class="owner-full">
+                        Occupancy preferences (comma-separated)
+                        <input id="occupancyPreferences"
+                               placeholder="Students, working professionals">
+                    </label>
+
+
+                    <label class="owner-full">
+                        Photo URLs (one URL per line)
+                        <textarea id="photos"
+                                  placeholder="https://example.com/BG.1.jpg"></textarea>
+                    </label>
+                </div>
+
+                <hr>
+
+                <h3>Exact GPS location (private)</h3>
+                <p class="owner-note">
+                    This information is saved separately from the public listing.
+                    Visitors should only see your general address, not these coordinates.
+                </p>
+
+                <div class="owner-form">
+                    <label>
+                        Latitude
+                        <input id="gpsLatitude" type="number"
+                               min="-90" max="90" step="any"
+                               placeholder="e.g. 6.9551">
+                    </label>
+
+                    <label>
+                        Longitude
+                        <input id="gpsLongitude" type="number"
+                               min="-180" max="180" step="any"
+                               placeholder="e.g. 126.2165">
+                    </label>
+                </div>
+
+                <p class="owner-note">
+                    Leave both GPS fields blank if you don't want to store exact
+                    coordinates. Never put exact GPS coordinates in the public address.
+                </p>
+
+                <div class="owner-actions">
+                    <button class="button primary" type="submit"
+                            id="saveDraftButton">
+                        Save draft
+                    </button>
+
+                    <button class="button primary" type="button"
+                            id="publishButton">
+                        Publish listing
+                    </button>
+
+                    <button class="button ghost" type="button"
+                            id="newListingButton">
+                        Clear form
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <section class="owner-panel">
+            <h2>My listings</h2>
+            <p class="owner-note">
+                Drafts are private. Published listings are intended for the public directory.
+            </p>
+
+            <p id="listingMessage" class="owner-message"
+            role="status" aria-live="polite"></p>
+
+            <div id="listingList">Loading your listings...</div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-client.js"></script>
+    <script src="owner-dashboard.js"></script>
+</body>
+</html>

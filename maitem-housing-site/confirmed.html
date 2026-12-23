@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Email Confirmed | RenTata</title>
+    <meta name="theme-color" content="#102c3a">
+
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        /* The sign-in button on login.html is a <button>; here it is a link. */
+        a.login-submit {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body class="login-page">
+
+    <main class="login-layout">
+
+        <section class="login-showcase">
+            <a class="login-brand" href="index.html">
+                <span class="login-brand-mark">R</span>
+                <span>RenTata</span>
+            </a>
+
+            <div class="login-showcase-content">
+                <p class="login-eyebrow">YOUR NEXT CHAPTER STARTS HERE</p>
+                <h1>Welcome to <em>RenTata.</em></h1>
+                <p>
+                    Discover rooms, apartments, and rental spaces
+                    that fit your lifestyle and budget.
+                </p>
+            </div>
+
+            <div class="login-showcase-footer">
+                <span>Thoughtful spaces. Better living.</span>
+                <span>© 2026 RenTata</span>
+            </div>
+        </section>
+
+        <section class="login-panel">
+            <div class="login-form-wrap">
+
+                <a class="login-mobile-brand" href="index.html">
+                    <span class="login-brand-mark">R</span>
+                    <span>RenTata</span>
+                </a>
+
+                <div class="login-heading" role="status" aria-live="polite">
+                    <span class="login-welcome" id="confirmEyebrow">ACCOUNT VERIFIED</span>
+                    <h2 id="confirmTitle">Email Confirmed!</h2>
+                    <p id="confirmMessage">
+                        Your email is verified. Owner accounts are reviewed by a
+                        RenTata administrator before you can manage listings.
+                        Sign in to check your status.
+                    </p>
+                </div>
+
+                <div class="login-form">
+                    <a class="login-submit" id="signInLink" href="login.html">
+                        Sign In <span aria-hidden="true">→</span>
+                    </a>
+                </div>
+
+                <div class="login-divider">
+                    <span></span>
+                    <span>RENTATA RENTAL DIRECTORY</span>
+                    <span></span>
+                </div>
+
+                <p class="login-bottom-note">
+                    Looking for your next place?
+                    <a href="index.html">Explore rentals</a>
+                </p>
+
+                <p class="login-security-note">
+                    <span aria-hidden="true">◆</span>
+                    Secure account access
+                </p>
+
+            </div>
+        </section>
+    </main>
+
+    <script>
+        (function () {
+            // Supabase adds either tokens or an error to the part of the address after "#"
+            var params = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+
+            if (params.get("error") || params.get("error_code")) {
+                document.getElementById("confirmEyebrow").textContent = "LINK PROBLEM";
+                document.getElementById("confirmTitle").textContent = "This link didn't work";
+                document.getElementById("confirmMessage").textContent =
+                    params.get("error_code") === "otp_expired"
+                        ? "The confirmation link has expired or was already used. Try signing in. If that fails, request a new confirmation email."
+                        : "Something went wrong confirming your email. Try signing in, or request a new confirmation email.";
+            }
+
+            // Remove the long token from the address bar and browser history
+            if (window.location.hash) {
+                history.replaceState(null, "", window.location.pathname + window.location.search);
+            }
+        })();
+    </script>
+
+</body>
+</html>

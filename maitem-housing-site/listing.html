@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RenTata — Listing</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html"><span class="brand-mark">R</span><span>RenTata</span></a>
+      <nav><a href="index.html">Find a place</a><a href="admin.html">Admin</a></nav>
+      <a class="nav-cta" href="index.html">Back to listings</a>
+    </div>
+  </header>
+
+  <main id="listingPage"></main>
+
+  <footer class="footer"><div class="container footer-inner"><span>© 2026 RenTata</span><span>Local rental directory prototype</span></div></footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-client.js"></script>
+<script src="app.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<div id="listingMap" class="listing-map"></div>
+</body>
+</html>

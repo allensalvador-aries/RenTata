@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RenTata — No exact matches</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html"><span class="brand-mark">M</span><span>RenTata</span></a>
+      <nav><a class="active" href="index.html">Find a place</a><a href="admin.html">Admin</a></nav>
+      <a class="nav-cta" href="index.html">Browse rooms</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="container page-title">
+      <p class="eyebrow">FILTERED VIEW</p>
+      <h1>No exact matches</h1>
+      <p>We kept your tight search visible so you know exactly what did not match.</p>
+    </section>
+
+    <section class="container filter-wrap">
+      <div class="active-filters">
+        <span class="filter-chip">Under ₱2,000</span>
+        <span class="filter-chip">Solo</span>
+        <span class="filter-chip">Apartment</span>
+        <span class="filter-chip">Dahican</span>
+      </div>
+      <div class="empty-state standalone">
+        <div class="empty-icon">⌕</div>
+        <h2>No places match all four filters</h2>
+        <p>There are currently no exact matches for an under-₱2,000 solo apartment in Dahican.</p>
+        <div class="empty-actions">
+          <a class="button primary" href="index.html?price=3000&room=solo&building=apartment&barangay=Dahican">Widen price to ₱3,000</a>
+          <a class="button ghost" href="index.html">Clear all filters</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="container section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">NOT EXACT MATCHES</p>
+          <h2>Similar places you might like</h2>
+          <p class="muted">These suggestions are shown separately and do not count as results for your filters.</p>
+        </div>
+      </div>
+      <div id="similarPageGrid" class="listing-grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="container footer-inner"><span>© 2026 RenTata</span><span>Local rental directory prototype</span></div></footer>
+  <script src="app.js"></script>
+</body>
+</html>

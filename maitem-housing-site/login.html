@@ -1,0 +1,556 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sign In | RenTata</title>
+    <meta name="theme-color" content="#102c3a">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="login-page">
+
+    <main class="login-layout">
+
+        <section class="login-showcase">
+            <a class="login-brand" href="index.html">
+                <span class="login-brand-mark">R</span>
+                <span>RenTata</span>
+            </a>
+
+            <div class="login-showcase-content">
+                <p class="login-eyebrow">YOUR NEXT CHAPTER STARTS HERE</p>
+                <h1>Find a place that feels like <em>home.</em></h1>
+                <p>
+                    Discover rooms, apartments, and rental spaces
+                    that fit your lifestyle and budget.
+                </p>
+            </div>
+
+            <div class="login-showcase-footer">
+                <span>Thoughtful spaces. Better living.</span>
+                <span>© 2026 RenTata</span>
+            </div>
+        </section>
+
+        <section class="login-panel">
+            <div class="login-form-wrap">
+
+                <a class="login-mobile-brand" href="index.html">
+                    <span class="login-brand-mark">R</span>
+                    <span>RenTata</span>
+                </a>
+
+                <!-- LOGIN FORM -->
+                <div id="loginView">
+                    <div class="login-heading">
+                        <span class="login-welcome">WELCOME BACK</span>
+                        <h2>Sign in to your account</h2>
+                        <p>Enter your account details to continue.</p>
+                    </div>
+
+                    <form id="loginForm" class="login-form">
+                        <label for="email">Email address</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="you@example.com"
+                            autocomplete="username"
+                            required
+                        >
+
+                        <div class="login-password-heading">
+                            <label for="password">Password</label>
+                            <a href="forgot-password.html">Forgot password?</a>
+                        </div>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+                        <div
+                        id="loginTurnstile"
+                        class="turnstile-widget"
+                        aria-label="Security verification"
+                    ></div>
+
+                        <button type="submit" id="loginButton" class="login-submit">
+                            Sign In <span aria-hidden="true">→</span>
+                        </button>
+
+                        <p id="loginMessage" class="login-message"
+                           role="status" aria-live="polite"></p>
+                    </form>
+
+                    <p class="login-bottom-note">
+                        Want to list your rental?
+                        <a href="#" id="showRegisterLink">Register as an owner</a>
+                    </p>
+                </div>
+
+                <!-- OWNER REGISTRATION FORM -->
+                <div id="registerView" hidden>
+                    <div class="login-heading">
+                        <span class="login-welcome">JOIN RENTATA</span>
+                        <h2>Create an owner account</h2>
+                        <p>
+                            Register your account and submit it for administrator approval.
+                        </p>
+                    </div>
+
+                    <form id="registerForm" class="login-form">
+                        <label for="registerName">Full name</label>
+                        <input
+                            type="text"
+                            id="registerName"
+                            name="full_name"
+                            placeholder="Your full name"
+                            autocomplete="name"
+                            maxlength="100"
+                            required
+                        >
+
+                        <label for="registerEmail">Email address</label>
+                        <input
+                            type="email"
+                            id="registerEmail"
+                            name="email"
+                            placeholder="you@example.com"
+                            autocomplete="email"
+                            required
+                        >
+
+                        <label for="registerPassword">Password</label>
+                        <input
+                            type="password"
+                            id="registerPassword"
+                            name="password"
+                            placeholder="At least 8 characters"
+                            autocomplete="new-password"
+                            minlength="8"
+                            required
+                        >
+
+                        <label for="confirmPassword">Confirm password</label>
+                        <input
+                            type="password"
+                            id="confirmPassword"
+                            name="confirm_password"
+                            placeholder="Enter your password again"
+                            autocomplete="new-password"
+                            minlength="8"
+                            required
+                        >
+                        <div
+                            id="registerTurnstile"
+                            class="turnstile-widget"
+                            aria-label="Security verification"
+                        ></div>
+
+                        <button type="submit" id="registerButton" class="login-submit">
+                            Create Account <span aria-hidden="true">→</span>
+                        </button>
+
+                        <p id="registerMessage" class="login-message"
+                           role="status" aria-live="polite"></p>
+                    </form>
+
+                    <p class="login-bottom-note">
+                        Already have an account?
+                        <a href="#" id="showLoginLink">Sign in</a>
+                    </p>
+                </div>
+
+                <div class="login-divider">
+                    <span></span>
+                    <span>RENTATA RENTAL DIRECTORY</span>
+                    <span></span>
+                </div>
+
+                <p class="login-bottom-note">
+                    Looking for your next place?
+                    <a href="index.html">Explore rentals</a>
+                </p>
+
+                <p class="login-security-note">
+                    <span aria-hidden="true">◆</span>
+                    Secure account access
+                </p>
+
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-client.js"></script>
+
+<script>
+    (function redirectEmailConfirmation() {
+    const hash = window.location.hash;
+    if (hash.includes("access_token") || hash.includes("error_code") || hash.includes("error_description")) {
+        window.location.replace("confirmed.html" + hash);
+    }
+})();
+</script>
+
+
+    <script>
+        const loginView = document.getElementById("loginView");
+        const registerView = document.getElementById("registerView");
+
+        const loginForm = document.getElementById("loginForm");
+        const registerForm = document.getElementById("registerForm");
+
+        const loginMessage = document.getElementById("loginMessage");
+        const registerMessage = document.getElementById("registerMessage");
+
+        const loginButton = document.getElementById("loginButton");
+        const registerButton = document.getElementById("registerButton");
+
+const TURNSTILE_SITE_KEY = "0x4AAAAAAFYf1d1kQ9QoAXU2";
+
+let loginCaptchaToken = "";
+let registerCaptchaToken = "";
+
+let loginTurnstileWidgetId = null;
+let registerTurnstileWidgetId = null;
+
+function resetTurnstile(view) {
+    if (view === "login") {
+        loginCaptchaToken = "";
+
+        if (
+            window.turnstile &&
+            loginTurnstileWidgetId !== null
+        ) {
+            window.turnstile.reset(loginTurnstileWidgetId);
+        }
+    } else {
+        registerCaptchaToken = "";
+
+        if (
+            window.turnstile &&
+            registerTurnstileWidgetId !== null
+        ) {
+            window.turnstile.reset(registerTurnstileWidgetId);
+        }
+    }
+}
+
+function renderActiveTurnstileWidget() {
+    if (!window.turnstile) return;
+
+    if (
+        !loginView.hidden &&
+        loginTurnstileWidgetId === null
+    ) {
+        loginTurnstileWidgetId = window.turnstile.render(
+            "#loginTurnstile",
+            {
+                sitekey: TURNSTILE_SITE_KEY,
+                theme: "auto",
+
+                callback: function (token) {
+                    loginCaptchaToken = token;
+                    showMessage(loginMessage, "");
+                },
+
+                "expired-callback": function () {
+                    loginCaptchaToken = "";
+                },
+
+                "error-callback": function () {
+                    loginCaptchaToken = "";
+                    showMessage(
+                        loginMessage,
+                        "Security verification failed. Please retry.",
+                        true
+                    );
+                }
+            }
+        );
+    }
+
+    if (
+        !registerView.hidden &&
+        registerTurnstileWidgetId === null
+    ) {
+        registerTurnstileWidgetId = window.turnstile.render(
+            "#registerTurnstile",
+            {
+                sitekey: TURNSTILE_SITE_KEY,
+                theme: "auto",
+
+                callback: function (token) {
+                    registerCaptchaToken = token;
+                    showMessage(registerMessage, "");
+                },
+
+                "expired-callback": function () {
+                    registerCaptchaToken = "";
+                },
+
+                "error-callback": function () {
+                    registerCaptchaToken = "";
+                    showMessage(
+                        registerMessage,
+                        "Security verification failed. Please retry.",
+                        true
+                    );
+                }
+            }
+        );
+    }
+}
+
+// Cloudflare calls this after its Turnstile script loads.
+window.onTurnstileLoad = function () {
+    renderActiveTurnstileWidget();
+};
+
+
+
+        document.getElementById("showRegisterLink").addEventListener("click", (event) => {
+            event.preventDefault();
+
+            resetTurnstile("login");
+
+            loginView.hidden = true;
+            registerView.hidden = false;
+
+            loginMessage.textContent = "";
+            registerMessage.textContent = "";
+
+            renderActiveTurnstileWidget();
+        });
+
+
+
+            document.getElementById("showLoginLink").addEventListener("click", (event) => {
+                event.preventDefault();
+
+                resetTurnstile("register");
+
+                registerView.hidden = true;
+                loginView.hidden = false;
+
+                loginMessage.textContent = "";
+                registerMessage.textContent = "";
+
+                renderActiveTurnstileWidget();
+            });
+
+
+        function showMessage(element, text, isError = false) {
+            element.textContent = text;
+            element.classList.toggle("error", isError);
+        }
+
+        // SIGN IN
+        loginForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+
+            const captchaToken = loginCaptchaToken;
+
+            if (!captchaToken) {
+                showMessage(
+                    loginMessage,
+                    "Please complete the security verification before signing in.",
+                    true
+                );
+                return;
+            }
+
+            showMessage(loginMessage, "Signing in...");
+            loginButton.disabled = true;
+            loginButton.textContent = "Signing in...";
+
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+
+            let signedIn = false;
+
+            try {
+                const { data, error } =
+                    await supabaseClient.auth.signInWithPassword({
+                        email,
+                        password,
+                        options: {
+                    captchaToken
+                }
+                    });
+
+                if (error) throw error;
+                signedIn = true;
+
+                const { data: profile, error: profileError } =
+                    await supabaseClient
+                        .from("profiles")
+                        .select("display_name, role, approval_status")
+                        .eq("id", data.user.id)
+                        .maybeSingle();
+
+                if (profileError || !profile) {
+                    throw new Error(
+                        "Your account profile could not be verified. Please contact support."
+                    );
+                }
+
+                if (profile.role === "admin" &&
+                    profile.approval_status === "approved") {
+                    window.location.replace("admin.html");
+                    return;
+                }
+
+                if (profile.role === "owner") {
+                    if (profile.approval_status === "pending") {
+                        await supabaseClient.auth.signOut();
+                        signedIn = false;
+
+                        showMessage(
+                            loginMessage,
+                            "Your owner account is awaiting administrator approval. Please try again after it has been approved."
+                        );
+                        return;
+                    }
+
+                    if (profile.approval_status === "rejected") {
+                        await supabaseClient.auth.signOut();
+                        signedIn = false;
+
+                        showMessage(
+                            loginMessage,
+                            "Your owner application was not approved. Please contact RenTata support if you need assistance.",
+                            true
+                        );
+                        return;
+                    }
+
+                    if (profile.approval_status === "approved") {
+                        window.location.replace("owner.html");
+                        return;
+                    }
+                }
+
+                throw new Error("Your account does not have a valid role or approval status.");
+
+            } catch (error) {
+                console.error("Login failed:", error);
+
+                if (signedIn) {
+                    await supabaseClient.auth.signOut();
+                }
+
+                showMessage(loginMessage, error.message, true);
+            } finally {
+                resetTurnstile("login");
+
+                loginButton.disabled = false;
+                loginButton.innerHTML = 'Sign In <span aria-hidden="true">→</span>';
+            }
+        });
+
+        // OWNER REGISTRATION
+        registerForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+
+            const fullName =
+                document.getElementById("registerName").value.trim();
+            const email =
+                document.getElementById("registerEmail").value.trim();
+            const password =
+                document.getElementById("registerPassword").value;
+            const confirmPassword =
+                document.getElementById("confirmPassword").value;
+
+            if (password.length < 8) {
+                showMessage(
+                    registerMessage,
+                    "Your password must contain at least 8 characters.",
+                    true
+                );
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                showMessage(registerMessage, "The passwords do not match.", true);
+                return;
+            }
+            const captchaToken = registerCaptchaToken;
+
+            if (!captchaToken) {
+                showMessage(
+                    registerMessage,
+                    "Please complete the security verification before registering.",
+                    true
+                );
+                return;
+            }
+
+            registerButton.disabled = true;
+            registerButton.textContent = "Creating account...";
+            showMessage(registerMessage, "Creating your account...");
+
+            try {
+                const { data, error } = await supabaseClient.auth.signUp({
+                        email,
+                        password,
+                        options: {
+                            data: {
+                                full_name: fullName
+                            },
+                            emailRedirectTo: new URL(
+                                "confirmed.html",
+                                window.location.href
+                            ).href,
+                            captchaToken
+                        }
+                    });
+
+                if (error) throw error;
+
+                // The database trigger creates the profile as an owner
+                // with pending approval. The browser cannot choose a role.
+
+                if (data.session) {
+                    await supabaseClient.auth.signOut();
+                }
+
+                registerForm.reset();
+
+                showMessage(
+                    registerMessage,
+                    "Registration submitted! Your account must be approved by a RenTata administrator before you can manage rental listings. If email confirmation is enabled, check your inbox and confirm your email first."
+                );
+
+            } catch (error) {
+                console.error("Registration failed:", error);
+
+                showMessage(
+                    registerMessage,
+                    "Registration failed: " + error.message,
+                    true
+                );
+            } finally {
+                resetTurnstile("register");
+
+                registerButton.disabled = false;
+                registerButton.innerHTML =
+                    'Create Account <span aria-hidden="true">→</span>';
+            }
+        });
+    </script>
+        <script
+    src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoad&render=explicit"
+    defer
+    ></script>
+
+</body>
+</html>

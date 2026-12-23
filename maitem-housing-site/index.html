@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RenTata — Find a place that fits</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html"><span class="brand-mark">R</span><span>RenTata</span></a>
+      <nav>
+        <a class="active" href="index.html">Find a place</a>
+        <a href="owner.html">My listings</a>
+        <a href="admin.html">Admin</a>
+      </nav>
+      <a class="nav-cta" href="#listings">Browse rooms</a>
+      <p> </p>
+      <p> </p>
+      <button id="ownerLogoutButton" class="button logout-button" type="button">
+    Log Out
+
+</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="hero-copy">
+        <p class="eyebrow">ROOMS • APARTMENTS • WHOLE UNITS</p>
+        <h1>Find a place you’ll actually feel good coming home to.</h1>
+        <p class="hero-text">A simple local directory for rooms and rentals around Mati. Compare price, setup, amenities and real resident notes before you message.</p>
+      <label>
+    <span>Search listings</span>
+      </div>
+    </section>
+
+    <div class="search-section">
+    <label for="searchFilter">
+      <span>Search listings</span>
+          <input
+           id="searchFilter"
+            type="search"
+           placeholder="Title, address, or landmark"
+        />
+      </label>
+          </div>
+
+    <section class="filter-wrap container" aria-label="Listing filters">
+      <div class="filter-bar">
+        <label>
+          <span>Price up to</span>
+          <select id="priceFilter">
+            <option value="all">Any price</option>
+            <option value="2000">₱2,000</option>
+            <option value="3000">₱3,000</option>
+            <option value="5000">₱5,000</option>
+            <option value="8000">₱8,000</option>
+          </select>
+        </label>
+        <label>
+          <span>Room type</span>
+          <select id="roomFilter">
+            <option value="all">Any setup</option>
+            <option value="solo">Solo</option>
+            <option value="roommate">With roommate/s</option>
+            <option value="whole">Whole unit</option>
+          </select>
+        </label>
+        <label>
+          <span>Building</span>
+          <select id="buildingFilter">
+            <option value="all">Any building</option>
+            <option value="apartment">Apartment</option>
+            <option value="house">House</option>
+            <option value="boarding-house">Boarding house</option>
+          </select>
+        </label>
+        <label>
+          <span>Barangay</span>
+          <select id="barangayFilter">
+            <option value="all">Any barangay</option>
+            <option value="Dahican">Dahican</option>
+            <option value="Matiao">Matiao</option>
+            <option value="Mati">Mati</option>
+            <option value="Central">Central</option>
+          </select>
+        </label>
+        <button class="button primary" id="applyFilters">Apply filters</button>
+        <button class="button ghost" id="clearFilters">Clear</button>
+      </div>
+      <div class="filter-summary" id="filterSummary">Showing all available places</div>
+    </section>
+
+    <section class="container section" id="listings">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">CURATED LISTINGS</p>
+          <h2>Places worth checking out</h2>
+        </div>
+        <span class="count-pill" id="resultCount">0 places</span>
+      </div>
+      <div id="listingGrid" class="listing-grid"></div>
+
+      <div id="emptyState" class="empty-state hidden">
+        <div class="empty-icon">⌕</div>
+        <h3>No exact matches</h3>
+        <p>Try widening one of your filters. You can also browse the closest alternatives below.</p>
+        <div class="empty-actions">
+          <button class="button primary" id="widenPrice">Widen price to ₱3,000</button>
+          <button class="button ghost" id="clearEmptyFilters">Clear all filters</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="container section similar-section hidden" id="similarSection">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">NOT EXACT MATCHES</p>
+          <h2>Similar places you might like</h2>
+          <p class="muted">These are suggestions outside your current filter combination. They are not included in the exact-match results above.</p>
+        </div>
+      </div>
+      <div id="similarGrid" class="listing-grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© 2026 RenTata</span>
+      <span>Local rental directory prototype</span>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-client.js"></script>
+<script src="app.js"></script>
+<script src="owner-auth.js"></script>
+</body>
+</html>
