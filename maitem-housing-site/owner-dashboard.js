@@ -533,8 +533,11 @@ function validateGPS() {
 }
 
 async function savePrivateGPS(listingId, exactGPS) {
+  if (!listingId || typeof listingId !== "string") {
+    throw new Error("A valid listing ID is required.");
+  }
+
   if (!exactGPS) {
-    // No GPS supplied: remove an old private GPS record if one exists.
     const { error } = await supabaseClient
       .from("listing_private_details")
       .delete()
@@ -544,14 +547,16 @@ async function savePrivateGPS(listingId, exactGPS) {
     return;
   }
 
-  const { error } = await supabaseClient.from("listing_private_details").upsert(
-    {
-      listing_id: listingId,
-      exact_gps: exactGPS,
-      updated_at: new Date().toISOString(),
-    },
-    { onConflict: "listing_id" },
-  );
+  const { error } = await supabaseClient
+    .from("listing_private_details")
+    .upsert(
+      {
+        listing_id: listingId,
+        exact_gps: exactGPS,
+        updated_at: new Date().toISOString(),
+      },
+      { onConflict: "listing_id" },
+    );
 
   if (error) throw error;
 }
