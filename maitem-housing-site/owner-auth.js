@@ -5,21 +5,59 @@ if (logoutButton && window.supabaseClient) {
     logoutButton.style.display = "none";
 
     async function updateLogoutButton() {
-        try {
-            const { data, error } =
-                await supabaseClient.auth.getSession();
+    const ownerNavLink = document.getElementById("ownerNavLink");
+    const adminNavLink = document.getElementById("adminNavLink");
 
-            if (error) throw error;
+    try {
+        const { data, error } =
+            await supabaseClient.auth.getSession();
 
-            // Show Logout only when a session exists.
-            logoutButton.style.display = data.session
-                ? "inline-flex"
-                : "none";
-        } catch (error) {
-            console.error("Could not check login session:", error);
-            logoutButton.style.display = "none";
+        if (error) throw error;
+
+        const session = data.session;
+
+        // Show Logout only when signed in.
+        logoutButton.style.display = session
+            ? "inline-flex"
+            : "none";
+
+        // Keep role-specific links hidden by default.
+        if (ownerNavLink) ownerNavLink.hidden = true;
+        if (adminNavLink) adminNavLink.hidden = true;
+
+        if (!session) return;
+
+        // Retrieve the user's verified role and approval status.
+        const { data: profile, error: profileError } =
+            await supabaseClient
+                .from("profiles")
+                .select("role, approval_status")
+                .eq("id", session.user.id)
+                .maybeSingle();
+
+        if (profileError) throw profileError;
+
+        if (!profile) return;
+
+        const approved = profile.approval_status === "approved";
+
+        if (approved && profile.role === "owner") {
+            if (ownerNavLink) ownerNavLink.hidden = false;
         }
+
+        if (approved && profile.role === "admin") {
+            if (adminNavLink) adminNavLink.hidden = false;
+        }
+
+    } catch (error) {
+        console.error("Could not check login session:", error);
+
+        logoutButton.style.display = "none";
+
+        if (ownerNavLink) ownerNavLink.hidden = true;
+        if (adminNavLink) adminNavLink.hidden = true;
     }
+}
 
     updateLogoutButton();
 
