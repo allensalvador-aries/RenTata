@@ -1390,11 +1390,7 @@ async function initAdmin() {
       phone: document.getElementById("editPhone").value.trim(),
       messenger: document.getElementById("editMessenger").value.trim(),
       contactMethods: checkboxValues("contactMethods"),
-      photos: document
-        .getElementById("editPhotos")
-        .value.split("\n")
-        .map((value) => value.trim())
-        .filter(Boolean),
+      photos: old?.photos || [],
       endorsement: document.getElementById("editEndorsement").value.trim(),
     };
 
